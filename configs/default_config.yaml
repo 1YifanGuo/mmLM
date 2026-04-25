@@ -1,0 +1,42 @@
+# Base configurations
+experiment: 'cross_scene'
+split_file: null
+output_dir: null
+num_workers: 0
+weight_decay: 0.01
+seed: 42
+
+# Model paths
+modality_mode: 'vision'
+llm_model_path: 'path/to/model/Qwen3-8B'
+qwen3_model_path: 'path/to/model/Qwen3-VL-8B-Instruct'
+
+# Stage 1 Parameters
+epochs_stage1: 30
+batch_size_stage1: 32
+lr_stage1: 0.00005
+decouple_stage1: false
+
+# Stage 2 Parameters
+epochs_stage2: 10
+batch_size_stage2: 6
+lr_encoder_stage2: 0.00001
+lr_projector_stage2: 0.00005
+lr_llm_stage2: 0.00005
+freeze_mmwave_stage2: false
+description_ratio: 1.0
+use_lora: false
+lora_r: 8
+lora_alpha: 16
+projector_type: 'single'
+prompt_style: 'structured'
+
+# Run Modes
+run_stage1: false
+run_stage2: false
+run_all: false
+
+# Resume Settings
+resume_stage1: null
+resume_stage2: null
+no_auto_resume: false
